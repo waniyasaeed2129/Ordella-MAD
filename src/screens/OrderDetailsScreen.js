@@ -1,0 +1,9 @@
+import React from 'react';
+import { Text,View,Alert } from 'react-native';
+import { Screen,Heading,Card,Button,Pill } from '../components/UI';
+import { orders } from '../data/sampleData';
+import { colors } from '../theme';
+export default function OrderDetailsScreen({route}) {
+ const order=orders.find(o=>o.id===route.params?.orderId)||orders[0];
+ return <Screen><Heading title={order.id} subtitle={`Placed ${order.date}`}/><Card><Text style={{fontWeight:'800',fontSize:16,color:colors.ink}}>Order status</Text><View style={{marginTop:10}}><Pill text={order.status} tone="gold"/></View><Text style={{color:colors.muted,marginTop:10}}>This is sample order information for the first deliverable.</Text></Card><Card><Text style={{fontWeight:'800',fontSize:16,color:colors.ink}}>Customer</Text><Text style={{color:colors.ink2,marginTop:10}}>{order.customer}</Text><Text style={{color:colors.muted,marginTop:5}}>{order.phone}</Text><Text style={{color:colors.muted,marginTop:5}}>{order.address}</Text></Card><Card><Text style={{fontWeight:'800',fontSize:16,color:colors.ink}}>Order summary</Text><Text style={{color:colors.ink2,marginTop:12}}>{order.items}</Text><View style={{borderTopWidth:1,borderTopColor:colors.line,marginTop:14,paddingTop:14,flexDirection:'row',justifyContent:'space-between'}}><Text style={{fontWeight:'800',color:colors.ink}}>Total</Text><Text style={{fontWeight:'800',color:colors.ink}}>Rs. {order.total.toLocaleString('en-PK')}</Text></View></Card><Button title="Update status (demo)" onPress={()=>Alert.alert('Demo interaction','Order status controls can be connected in a later deliverable.')}/></Screen>;
+}
