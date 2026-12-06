@@ -1,0 +1,13 @@
+import React,{useState} from 'react';
+import { Alert, Image, Text, TouchableOpacity } from 'react-native';
+import * as ImagePicker from 'expo-image-picker';
+import { Screen,Heading,Field,Button,Card } from '../components/UI';
+import { colors } from '../theme';
+import { useShop } from '../context/ShopContext';
+export default function AddProductScreen({navigation}) {
+ const {addProduct}=useShop();
+ const [name,setName]=useState('');const [price,setPrice]=useState('');const [category,setCategory]=useState('');const [description,setDescription]=useState('');const [image,setImage]=useState(null);const [errors,setErrors]=useState({});
+ const chooseImage=async()=>{const permission=await ImagePicker.requestMediaLibraryPermissionsAsync();if(!permission.granted){Alert.alert('Permission required','Allow Ordella to access your photos to select a product image.');return;}const result=await ImagePicker.launchImageLibraryAsync({mediaTypes:['images'],allowsEditing:true,aspect:[1,1],quality:0.85});if(!result.canceled&&result.assets?.[0]?.uri)setImage(result.assets[0].uri);};
+ const save=()=>{const e={};if(name.trim().length<2)e.name='Enter a product name.';if(!/^\d+(\.\d{1,2})?$/.test(price)||Number(price)<=0)e.price='Enter a valid price greater than zero.';if(!category.trim())e.category='Enter a category.';setErrors(e);if(!Object.keys(e).length){addProduct({name:name.trim(),price:Number(price),category:category.trim(),description,image,emoji:'🛍️',stock:'Available'});Alert.alert('Product added','Your product is now included in the local demo catalogue.');navigation.goBack();}};
+ return <Screen><Heading title="Add a new product" subtitle="Add the details and photo customers will see."/><Card><Text style={{fontWeight:'800',color:colors.ink,marginBottom:10}}>Product image</Text><TouchableOpacity onPress={chooseImage} style={{height:150,borderRadius:14,backgroundColor:colors.goldSoft,alignItems:'center',justifyContent:'center',overflow:'hidden'}}>{image?<Image source={{uri:image}} style={{width:'100%',height:'100%'}} resizeMode="cover"/>:<Text style={{fontWeight:'700',color:colors.ink}}>＋  Choose product photo</Text>}</TouchableOpacity><Text style={{fontSize:12,color:colors.muted,marginTop:8}}>Choose an image from your phone gallery.</Text></Card><Field label="Product name" value={name} onChangeText={setName} error={errors.name}/><Field label="Price (PKR)" value={price} onChangeText={setPrice} keyboardType="decimal-pad" error={errors.price}/><Field label="Category" value={category} onChangeText={setCategory} error={errors.category}/><Field label="Description" value={description} onChangeText={setDescription} multiline/><Button title="Save product" onPress={save}/></Screen>;
+}
