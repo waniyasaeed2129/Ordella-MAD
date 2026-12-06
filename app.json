@@ -1,0 +1,25 @@
+{
+  "expo": {
+    "name": "Ordella",
+    "slug": "ordella-mad",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "android": {
+      "package": "com.student.ordella"
+    },
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Ordella needs access to your photos so you can add shop and product images.",
+          "cameraPermission": "Ordella needs camera access so you can take shop and product photos.",
+          "microphonePermission": false
+        }
+      ]
+    ]
+  }
+}
